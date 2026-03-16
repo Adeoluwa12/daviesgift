@@ -1,0 +1,138 @@
+<%- include('../partials/header', { title: 'About' }) %>
+
+<section class="page-hero page-hero--about">
+  <div class="container">
+    <p class="page-hero__label">About Me</p>
+    <h1 class="page-hero__title">A writer who thinks<br>like a strategist.</h1>
+  </div>
+</section>
+
+<section class="section about-story">
+  <div class="container">
+    <div class="about-story__inner">
+      <div class="about-story__image-col">
+        <div class="about-story__image-wrap">
+          <img src="/babe.jpg" alt="Gift Davies" class="about-story__image" />
+          <div class="about-story__image-accent"></div>
+        </div>
+        <div class="about-story__quick-facts">
+          <div class="quick-fact">
+            <span class="quick-fact__num"><%= settings.years_experience %></span>
+            <span class="quick-fact__label">Years in Practice</span>
+          </div>
+          <div class="quick-fact">
+            <span class="quick-fact__num"><%= settings.publications_count %></span>
+            <span class="quick-fact__label">Bylines Published</span>
+          </div>
+          <div class="quick-fact">
+            <span class="quick-fact__num"><%= settings.brands_count %></span>
+            <span class="quick-fact__label">Brands Served</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-story__text-col">
+        <p class="about-story__body"><%= settings.about_p1 %></p>
+        <p class="about-story__body"><%= settings.about_p2 %></p>
+        <p class="about-story__body"><%= settings.about_p3 %></p>
+
+        <div class="about-story__actions">
+          <a href="/contact" class="btn btn--primary">Work With Me</a>
+          <a href="/resume" class="btn btn--outline">Download Resume ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERTISE ─────────────────────────────────────────────────────────────── -->
+<section class="section section--light expertise">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__label">Areas of Expertise</p>
+      <h2 class="section__title">Where I Work Best</h2>
+    </div>
+    <div class="expertise__grid">
+      <div class="expertise__item">
+        <h3>Beats & Subjects</h3>
+        <ul class="expertise__list">
+          <li>Technology & Startups</li>
+          <li>Business & Finance</li>
+          <li>Culture & Society</li>
+          <li>Governance & Policy</li>
+          <li>Climate & Sustainability</li>
+          <li>Gender & Identity</li>
+        </ul>
+      </div>
+      <div class="expertise__item">
+        <h3>Content Formats</h3>
+        <ul class="expertise__list">
+          <li>Longform Features & Essays</li>
+          <li>News Reporting</li>
+          <li>Brand Storytelling</li>
+          <li>Thought Leadership</li>
+          <li>Annual Reports & White Papers</li>
+          <li>Newsletters & Columns</li>
+        </ul>
+      </div>
+      <div class="expertise__item">
+        <h3>Strategy & Comms</h3>
+        <ul class="expertise__list">
+          <li>Content Strategy & Planning</li>
+          <li>Brand Voice Development</li>
+          <li>Crisis Communications</li>
+          <li>Media Relations</li>
+          <li>Stakeholder Messaging</li>
+          <li>Editorial Leadership</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VALUES ─────────────────────────────────────────────────────────────────── -->
+<section class="section values">
+  <div class="container">
+    <div class="values__inner">
+      <div class="values__quote-col">
+        <blockquote class="values__quote">
+          <p>"Every story is an argument. My job is to make yours the one people believe."</p>
+          <cite>— Gift Davies</cite>
+        </blockquote>
+      </div>
+      <div class="values__list-col">
+        <h2 class="section__title">How I Work</h2>
+        <div class="value-item">
+          <span class="value-item__num">01</span>
+          <div>
+            <h3>Clarity Over Cleverness</h3>
+            <p>The best writing is writing that is understood. I never sacrifice clarity for the sake of sounding smart.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-item__num">02</span>
+          <div>
+            <h3>Research First, Always</h3>
+            <p>Strong opinions require strong foundations. I go deep before I write a word.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-item__num">03</span>
+          <div>
+            <h3>The Audience Is Everything</h3>
+            <p>Every piece of writing is for someone. Knowing who that person is shapes every decision I make.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <span class="value-item__num">04</span>
+          <div>
+            <h3>Deadlines Are Non-Negotiable</h3>
+            <p>I'm a professional. You'll have your work when I say you'll have it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

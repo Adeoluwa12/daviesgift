@@ -1,0 +1,195 @@
+<%- include('../partials/header', { title: 'Home' }) %>
+
+<!-- ── HERO ─────────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__bg-text" aria-hidden="true">WRITER</div>
+  <div class="hero__container">
+    <div class="hero__content">
+      <p class="hero__eyebrow">Lagos, Nigeria · Available Worldwide</p>
+      <h1 class="hero__name">
+        <span class="hero__name-first">Gift</span>
+        <em class="hero__name-last">Davies</em>
+      </h1>
+      <p class="hero__roles">
+        <span>Writer</span>
+        <span class="hero__dot">·</span>
+        <span>Content Strategist</span>
+        <span class="hero__dot">·</span>
+        <span>Reporter</span>
+        <span class="hero__dot">·</span>
+        <span>Brand Architect</span>
+      </p>
+      <p class="hero__tagline"><%= settings.hero_tagline %></p>
+      <div class="hero__actions">
+        <a href="/publications" class="btn btn--primary">Read My Work</a>
+        <a href="/contact" class="btn btn--outline">Let's Collaborate</a>
+      </div>
+    </div>
+    <div class="hero__image-wrap">
+      <div class="hero__image-frame">
+        <img src="/babe.jpg" alt="Gift Davies" class="hero__image" />
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-num"><%= settings.years_experience %></span>
+          <span class="hero__stat-label">Years Writing</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num"><%= settings.publications_count %></span>
+          <span class="hero__stat-label">Publications</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num"><%= settings.brands_count %></span>
+          <span class="hero__stat-label">Brands Served</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero__scroll">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ────────────────────────────────────────────────────────────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Editorial Writing</span><span class="marquee__sep">✦</span>
+    <span>Content Strategy</span><span class="marquee__sep">✦</span>
+    <span>Brand Communications</span><span class="marquee__sep">✦</span>
+    <span>Investigative Journalism</span><span class="marquee__sep">✦</span>
+    <span>Thought Leadership</span><span class="marquee__sep">✦</span>
+    <span>Ghostwriting</span><span class="marquee__sep">✦</span>
+    <span>Editorial Writing</span><span class="marquee__sep">✦</span>
+    <span>Content Strategy</span><span class="marquee__sep">✦</span>
+    <span>Brand Communications</span><span class="marquee__sep">✦</span>
+    <span>Investigative Journalism</span><span class="marquee__sep">✦</span>
+    <span>Thought Leadership</span><span class="marquee__sep">✦</span>
+    <span>Ghostwriting</span><span class="marquee__sep">✦</span>
+  </div>
+</div>
+
+<!-- ── FEATURED WORK ──────────────────────────────────────────────────────────── -->
+<section class="section section--light featured-work">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__label">Selected Work</p>
+      <h2 class="section__title">Stories Worth Reading</h2>
+    </div>
+    <div class="publications-grid">
+      <% featuredPubs.forEach((pub, i) => { %>
+      <article class="pub-card pub-card--featured <%= i === 0 ? 'pub-card--lead' : '' %>">
+        <div class="pub-card__meta">
+          <span class="pub-card__category"><%= pub.category %></span>
+          <span class="pub-card__publication">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <%= pub.publication %>
+          </span>
+          <time class="pub-card__date"><%= pub.date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }) %></time>
+        </div>
+        <h3 class="pub-card__title">
+          <a href="<%= pub.url %>" target="_blank" rel="noopener"><%= pub.title %></a>
+        </h3>
+        <p class="pub-card__excerpt"><%= pub.excerpt %></p>
+        <div class="pub-card__tags">
+          <% pub.tags.forEach(tag => { %>
+          <span class="tag"><%= tag %></span>
+          <% }) %>
+        </div>
+        <a href="<%= pub.url %>" target="_blank" rel="noopener" class="pub-card__link">
+          Read Article <span aria-hidden="true">→</span>
+        </a>
+      </article>
+      <% }) %>
+    </div>
+    <div class="section__cta">
+      <a href="/publications" class="btn btn--primary">View All Publications</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHAT I DO ──────────────────────────────────────────────────────────────── -->
+<section class="section what-i-do">
+  <div class="container">
+    <div class="what-i-do__inner">
+      <div class="what-i-do__text">
+        <p class="section__label">What I Do</p>
+        <h2 class="section__title">Ideas deserve to be understood.<br>Brands deserve to be believed.</h2>
+        <p class="what-i-do__body">
+          I work with media houses, startups, institutions, and individuals who need their words to do more than exist — they need them to land. Whether it's a reported feature, a content strategy overhaul, or a brand narrative from scratch, I bring clarity, craft, and conviction to every brief.
+        </p>
+        <a href="/services" class="btn btn--primary">See My Services</a>
+      </div>
+      <div class="what-i-do__pillars">
+        <div class="pillar">
+          <span class="pillar__icon">✍️</span>
+          <h3>Writing</h3>
+          <p>From breaking news to longform essays, I write stories that earn attention and hold it.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__icon">🗺️</span>
+          <h3>Strategy</h3>
+          <p>Content without strategy is noise. I build systems that make every word count.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__icon">📡</span>
+          <h3>Communications</h3>
+          <p>I help organizations speak clearly — to their audiences, their partners, and the public.</p>
+        </div>
+        <div class="pillar">
+          <span class="pillar__icon">🏛️</span>
+          <h3>Brand</h3>
+          <p>Your brand is a promise. I help you define it, articulate it, and keep it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ───────────────────────────────────────────────────────────── -->
+<section class="section section--dark testimonials">
+  <div class="container">
+    <div class="section__head section__head--light">
+      <p class="section__label">Kind Words</p>
+      <h2 class="section__title">What People Say</h2>
+    </div>
+    <div class="testimonials__grid">
+      <% testimonials.forEach(t => { %>
+      <blockquote class="testimonial-card">
+        <div class="testimonial-card__quote-mark">"</div>
+        <p class="testimonial-card__text"><%= t.quote %></p>
+        <footer class="testimonial-card__footer">
+          <div class="testimonial-card__avatar">
+            <% if (t.avatar) { %>
+            <img src="<%= t.avatar %>" alt="<%= t.name %>" />
+            <% } else { %>
+            <span><%= t.name.charAt(0) %></span>
+            <% } %>
+          </div>
+          <div>
+            <strong class="testimonial-card__name"><%= t.name %></strong>
+            <span class="testimonial-card__role"><%= t.role %>, <%= t.company %></span>
+          </div>
+        </footer>
+      </blockquote>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────────── -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-section__inner">
+      <div class="cta-section__pattern" aria-hidden="true"></div>
+      <p class="section__label">Ready to Start?</p>
+      <h2 class="cta-section__title">Let's make something<br><em>worth reading.</em></h2>
+      <div class="cta-section__actions">
+        <a href="/contact" class="btn btn--primary btn--large">Start a Conversation</a>
+        <a href="/resume" class="btn btn--ghost btn--large">Download Resume ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,80 @@
+<%- include('../partials/header', { title: 'Publications' }) %>
+
+<section class="page-hero page-hero--publications">
+  <div class="container">
+    <p class="page-hero__label">Publications</p>
+    <h1 class="page-hero__title">The Work</h1>
+    <p class="page-hero__sub">Articles, features, essays, and reports published across Africa and beyond.</p>
+  </div>
+</section>
+
+<!-- ── FILTERS ─────────────────────────────────────────────────────────────────── -->
+<section class="section publications-section">
+  <div class="container">
+    <div class="pub-filters">
+      <div class="pub-filters__group">
+        <span class="pub-filters__label">Category</span>
+        <div class="pub-filters__chips">
+          <a href="/publications" class="chip <%= !activeCategory ? 'chip--active' : '' %>">All</a>
+          <% categories.forEach(cat => { %>
+          <a href="/publications?category=<%= cat %>" class="chip <%= activeCategory === cat ? 'chip--active' : '' %>"><%= cat %></a>
+          <% }) %>
+        </div>
+      </div>
+      <% if (allTags.length) { %>
+      <div class="pub-filters__group">
+        <span class="pub-filters__label">Topic</span>
+        <div class="pub-filters__chips">
+          <a href="/publications" class="chip <%= !activeTag ? 'chip--active' : '' %>">All</a>
+          <% allTags.slice(0, 8).forEach(tag => { %>
+          <a href="/publications?tag=<%= tag %>" class="chip <%= activeTag === tag ? 'chip--active' : '' %>"><%= tag %></a>
+          <% }) %>
+        </div>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Publications List -->
+    <% if (publications.length === 0) { %>
+    <div class="empty-state">
+      <p>No publications found for this filter.</p>
+      <a href="/publications" class="btn btn--outline">Clear Filter</a>
+    </div>
+    <% } else { %>
+    <div class="pub-list">
+      <% publications.forEach((pub, i) => { %>
+      <article class="pub-row">
+        <div class="pub-row__left">
+          <div class="pub-row__meta">
+            <span class="pub-row__publication">
+              <span class="pub-row__pub-badge"><%= pub.publication.charAt(0) %></span>
+              <%= pub.publication %>
+            </span>
+            <span class="pub-row__category chip chip--sm"><%= pub.category %></span>
+          </div>
+          <h2 class="pub-row__title">
+            <a href="<%= pub.url %>" target="_blank" rel="noopener"><%= pub.title %></a>
+          </h2>
+          <p class="pub-row__excerpt"><%= pub.excerpt %></p>
+          <div class="pub-row__bottom">
+            <div class="pub-row__tags">
+              <% pub.tags.forEach(tag => { %>
+              <a href="/publications?tag=<%= tag %>" class="tag"><%= tag %></a>
+              <% }) %>
+            </div>
+            <time class="pub-row__date"><%= pub.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %></time>
+          </div>
+        </div>
+        <a href="<%= pub.url %>" target="_blank" rel="noopener" class="pub-row__cta" aria-label="Read <%= pub.title %>">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

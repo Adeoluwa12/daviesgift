@@ -1,0 +1,84 @@
+<%- include('../partials/header', { title: 'Services' }) %>
+
+<section class="page-hero page-hero--services">
+  <div class="container">
+    <p class="page-hero__label">Services</p>
+    <h1 class="page-hero__title">What I Can Do<br>For You</h1>
+    <p class="page-hero__sub">Strategic, craft-driven work for media, brands, and institutions.</p>
+  </div>
+</section>
+
+<section class="section services-section">
+  <div class="container">
+    <div class="services-grid">
+      <% services.forEach((svc, i) => { %>
+      <div class="service-card">
+        <div class="service-card__number"><%= String(i + 1).padStart(2, '0') %></div>
+        <div class="service-card__icon"><%= svc.icon %></div>
+        <h2 class="service-card__title"><%= svc.title %></h2>
+        <p class="service-card__desc"><%= svc.description %></p>
+        <ul class="service-card__features">
+          <% svc.features.forEach(f => { %>
+          <li><span class="service-card__check">✓</span> <%= f %></li>
+          <% }) %>
+        </ul>
+        <a href="/contact?subject=<%= encodeURIComponent(svc.title) %>" class="service-card__cta">
+          Enquire About This →
+        </a>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS ────────────────────────────────────────────────────────────────── -->
+<section class="section section--light process">
+  <div class="container">
+    <div class="section__head">
+      <p class="section__label">How We Work Together</p>
+      <h2 class="section__title">The Process</h2>
+    </div>
+    <div class="process__steps">
+      <div class="process__step">
+        <span class="process__step-num">01</span>
+        <h3>Discovery</h3>
+        <p>We start with a conversation. I want to understand your goals, your audience, and what success looks like for you.</p>
+      </div>
+      <div class="process__connector" aria-hidden="true"></div>
+      <div class="process__step">
+        <span class="process__step-num">02</span>
+        <h3>Strategy</h3>
+        <p>Based on your brief, I outline a clear approach — structure, angle, tone, format — before any writing begins.</p>
+      </div>
+      <div class="process__connector" aria-hidden="true"></div>
+      <div class="process__step">
+        <span class="process__step-num">03</span>
+        <h3>Creation</h3>
+        <p>I research, draft, and refine. You get work that is thorough, on-brief, and delivered on time.</p>
+      </div>
+      <div class="process__connector" aria-hidden="true"></div>
+      <div class="process__step">
+        <span class="process__step-num">04</span>
+        <h3>Delivery</h3>
+        <p>You receive the final work with one round of revisions included. Simple, professional, done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────────────────────── -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-section__inner">
+      <div class="cta-section__pattern" aria-hidden="true"></div>
+      <p class="section__label">Ready?</p>
+      <h2 class="cta-section__title">Have a project in mind?<br><em>Let's talk.</em></h2>
+      <div class="cta-section__actions">
+        <a href="/contact" class="btn btn--primary btn--large">Get in Touch</a>
+        <a href="/publications" class="btn btn--ghost btn--large">See My Work First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

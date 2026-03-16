@@ -1,0 +1,9 @@
+<%- include('../partials/header', { title: 'Error' }) %>
+<section class="page-hero">
+  <div class="container" style="text-align:center; padding: 120px 0;">
+    <p class="page-hero__label">Oops</p>
+    <h1 class="page-hero__title"><%= message || 'Something went wrong.' %></h1>
+    <a href="/" class="btn btn--primary" style="margin-top: 32px;">Go Home</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>

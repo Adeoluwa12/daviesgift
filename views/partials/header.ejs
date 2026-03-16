@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= typeof title !== 'undefined' ? title + ' — Gift Davies' : 'Gift Davies — Writer & Strategist' %></title>
+  <meta name="description" content="Gift Davies — Writer, Content Strategist, Reporter, and Communications & Brand Architect based in Lagos, Nigeria." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="/" class="nav__logo">
+    <span class="nav__logo-first">Gift</span>
+    <span class="nav__logo-last">Davies</span>
+  </a>
+  <button class="nav__toggle" id="navToggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="/" class="nav__link <%= page === 'home' ? 'nav__link--active' : '' %>">Home</a></li>
+    <li><a href="/about" class="nav__link <%= page === 'about' ? 'nav__link--active' : '' %>">About</a></li>
+    <li><a href="/publications" class="nav__link <%= page === 'publications' ? 'nav__link--active' : '' %>">Publications</a></li>
+    <li><a href="/services" class="nav__link <%= page === 'services' ? 'nav__link--active' : '' %>">Services</a></li>
+    <li><a href="/contact" class="nav__link nav__link--cta <%= page === 'contact' ? 'nav__link--active' : '' %>">Work With Me</a></li>
+    <li><a href="/resume" class="nav__link nav__link--resume" target="_blank">↓ Resume</a></li>
+  </ul>
+</nav>
