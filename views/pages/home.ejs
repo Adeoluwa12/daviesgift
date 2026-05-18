@@ -45,10 +45,6 @@
       </div>
     </div>
   </div>
-  <div class="hero__scroll">
-    <span>Scroll</span>
-    <div class="hero__scroll-line"></div>
-  </div>
 </section>
 
 <!-- ── MARQUEE ────────────────────────────────────────────────────────────────── -->
@@ -57,13 +53,13 @@
     <span>Editorial Writing</span><span class="marquee__sep">✦</span>
     <span>Content Strategy</span><span class="marquee__sep">✦</span>
     <span>Brand Communications</span><span class="marquee__sep">✦</span>
-    <span>Investigative Journalism</span><span class="marquee__sep">✦</span>
+    <span>Journalism</span><span class="marquee__sep">✦</span>
     <span>Thought Leadership</span><span class="marquee__sep">✦</span>
     <span>Ghostwriting</span><span class="marquee__sep">✦</span>
     <span>Editorial Writing</span><span class="marquee__sep">✦</span>
     <span>Content Strategy</span><span class="marquee__sep">✦</span>
     <span>Brand Communications</span><span class="marquee__sep">✦</span>
-    <span>Investigative Journalism</span><span class="marquee__sep">✦</span>
+    <span>Journalism</span><span class="marquee__sep">✦</span>
     <span>Thought Leadership</span><span class="marquee__sep">✦</span>
     <span>Ghostwriting</span><span class="marquee__sep">✦</span>
   </div>
@@ -97,7 +93,7 @@
           <% }) %>
         </div>
         <a href="<%= pub.url %>" target="_blank" rel="noopener" class="pub-card__link">
-          Read Article <span aria-hidden="true">→</span>
+          <%= pub.category === 'brand-strategy' ? 'View Work' : 'Read Article' %> <span aria-hidden="true">→</span>
         </a>
       </article>
       <% }) %>
@@ -114,9 +110,12 @@
     <div class="what-i-do__inner">
       <div class="what-i-do__text">
         <p class="section__label">What I Do</p>
-        <h2 class="section__title">Ideas deserve to be understood.<br>Brands deserve to be believed.</h2>
+        <h2 class="section__title">Writing, strategy, and communications</h2>
         <p class="what-i-do__body">
-          I work with media houses, startups, institutions, and individuals who need their words to do more than exist — they need them to land. Whether it's a reported feature, a content strategy overhaul, or a brand narrative from scratch, I bring clarity, craft, and conviction to every brief.
+          I write and develop content and communications for media houses, startups, institutions, and individuals. That usually means reported features, PR, brand strategy, or building out a brand's voice and narrative.
+        </p>
+        <p class="what-i-do__body">
+          I care about clarity; that the right idea reaches the right people in a way that actually sticks.
         </p>
         <a href="/services" class="btn btn--primary">See My Services</a>
       </div>
@@ -134,7 +133,7 @@
         <div class="pillar">
           <span class="pillar__icon">📡</span>
           <h3>Communications</h3>
-          <p>I help organizations speak clearly — to their audiences, their partners, and the public.</p>
+          <p>I help organizations speak clearly - to their audiences, their partners, and the public.</p>
         </div>
         <div class="pillar">
           <span class="pillar__icon">🏛️</span>

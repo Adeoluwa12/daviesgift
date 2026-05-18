@@ -16,7 +16,7 @@ async function getSettings(): Promise<Record<string, string>> {
 router.get('/', async (req: Request, res: Response) => {
   try {
     const [featuredPubs, testimonials, settings] = await Promise.all([
-      Publication.find({ featured: true }).sort({ order: 1 }).limit(3),
+      Publication.find({ featured: true }).sort({ order: 1 }).limit(7),
       Testimonial.find({ featured: true }).sort({ order: 1 }),
       getSettings(),
     ]);
@@ -50,7 +50,7 @@ router.get('/publications', async (req: Request, res: Response) => {
       getSettings(),
     ]);
 
-    const categories = ['article', 'essay', 'report', 'feature', 'column'];
+    const categories = ['article', 'essay', 'report', 'feature', 'column', 'brand-strategy'];
     const allTags = [...new Set(publications.flatMap(p => p.tags))].sort();
 
     res.render('pages/publications', {

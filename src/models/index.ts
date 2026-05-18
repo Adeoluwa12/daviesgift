@@ -6,7 +6,7 @@ export interface IPublication extends Document {
   excerpt: string;
   publication: string; // where it was published e.g. "The Guardian", "Forbes"
   publicationLogo?: string;
-  category: 'article' | 'essay' | 'report' | 'feature' | 'column';
+  category: 'article' | 'essay' | 'report' | 'feature' | 'column' | 'brand-strategy';
   tags: string[];
   url: string;
   coverImage?: string;
@@ -20,7 +20,7 @@ const PublicationSchema = new Schema<IPublication>({
   excerpt: { type: String, required: true },
   publication: { type: String, required: true },
   publicationLogo: { type: String },
-  category: { type: String, enum: ['article', 'essay', 'report', 'feature', 'column'], required: true },
+  category: { type: String, enum: ['article', 'essay', 'report', 'feature', 'column', 'brand-strategy'], required: true },
   tags: [{ type: String }],
   url: { type: String, required: true },
   coverImage: { type: String },

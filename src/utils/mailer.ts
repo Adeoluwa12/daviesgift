@@ -42,7 +42,7 @@ export async function sendContactEmail(data: {
   await transporter.sendMail({
     from: `"Gift Davies" <${process.env.NODEMAILER_EMAIL}>`,
     to: email,
-    subject: `Re: ${subject} — I got your message`,
+    subject: `Re: ${subject} - I got your message`,
     html: `
       <div style="font-family: Georgia, serif; max-width: 600px; margin: 0 auto; padding: 32px; background: #f9f6f0;">
         <div style="background: #0d2240; padding: 24px; border-radius: 4px 4px 0 0;">
